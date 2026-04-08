@@ -436,12 +436,42 @@
     <div class="metric-card glass" draggable="true">
       <span class="drag-handle">⋮⋮</span>
       <div class="metric-header">
+        <div class="metric-title">PAR 1 (1–30 Days)</div>
+        <div class="metric-icon" style="color:var(--accent-orange);background:rgba(245,158,11,.08)">P1</div>
+      </div>
+      <div class="metric-value" id="kpiPAR1">—</div>
+      <div class="metric-sub" id="kpiPAR1Amount"></div>
+      <div class="metric-footer"><div id="kpiPAR1Badge"></div><div class="metric-label">early overdue</div></div>
+    </div>
+    <div class="metric-card glass" draggable="true">
+      <span class="drag-handle">⋮⋮</span>
+      <div class="metric-header">
         <div class="metric-title">PAR &gt; 30 Days</div>
-        <div class="metric-icon" style="color:var(--accent-red);background:rgba(239,68,68,.08)">!</div>
+        <div class="metric-icon" style="color:var(--accent-red);background:rgba(239,68,68,.08)">P30</div>
       </div>
       <div class="metric-value" id="kpiPAR">—</div>
       <div class="metric-sub" id="kpiPARAmount"></div>
       <div class="metric-footer"><div id="kpiPARBadge"></div><div class="metric-label">at risk</div></div>
+    </div>
+    <div class="metric-card glass" draggable="true">
+      <span class="drag-handle">⋮⋮</span>
+      <div class="metric-header">
+        <div class="metric-title">PAR &gt; 60 Days</div>
+        <div class="metric-icon" style="color:var(--accent-red);background:rgba(239,68,68,.1)">P60</div>
+      </div>
+      <div class="metric-value" id="kpiPAR60">—</div>
+      <div class="metric-sub" id="kpiPAR60Amount"></div>
+      <div class="metric-footer"><div id="kpiPAR60Badge"></div><div class="metric-label">at risk</div></div>
+    </div>
+    <div class="metric-card glass" draggable="true">
+      <span class="drag-handle">⋮⋮</span>
+      <div class="metric-header">
+        <div class="metric-title">PAR &gt; 90 Days</div>
+        <div class="metric-icon" style="color:#dc2626;background:rgba(220,38,38,.12)">P90</div>
+      </div>
+      <div class="metric-value" id="kpiPAR90">—</div>
+      <div class="metric-sub" id="kpiPAR90Amount"></div>
+      <div class="metric-footer"><div id="kpiPAR90Badge"></div><div class="metric-label">high risk</div></div>
     </div>
     <div class="metric-card glass" draggable="true">
       <span class="drag-handle">⋮⋮</span>
@@ -762,9 +792,28 @@ async function loadKPIs(p,b){try{
   document.getElementById('kpiActiveLoans').textContent=fmtNum(data.activeLoans.count);
   document.getElementById('kpiActiveClients').textContent=fmtNum(data.activeLoans.clientCount)+' clients';
   document.getElementById('kpiOutstanding').textContent='Outstanding: '+fmtUGX(data.activeLoans.totalOutstanding);
+  // PAR 1 (1–30 days)
+  if(data.par1){
+    document.getElementById('kpiPAR1').textContent=fmtPct(data.par1.rate);
+    document.getElementById('kpiPAR1Amount').textContent=fmtUGX(data.par1.amount)+' overdue';
+    document.getElementById('kpiPAR1Badge').innerHTML=parBadge(data.par1.rate,data.par1.status);
+  }
+  // PAR 30
   document.getElementById('kpiPAR').textContent=fmtPct(data.par30.rate);
   document.getElementById('kpiPARAmount').textContent=fmtUGX(data.par30.amount)+' at risk';
   document.getElementById('kpiPARBadge').innerHTML=parBadge(data.par30.rate,data.par30.status);
+  // PAR 60
+  if(data.par60){
+    document.getElementById('kpiPAR60').textContent=fmtPct(data.par60.rate);
+    document.getElementById('kpiPAR60Amount').textContent=fmtUGX(data.par60.amount)+' at risk';
+    document.getElementById('kpiPAR60Badge').innerHTML=parBadge(data.par60.rate,data.par60.status);
+  }
+  // PAR 90
+  if(data.par90){
+    document.getElementById('kpiPAR90').textContent=fmtPct(data.par90.rate);
+    document.getElementById('kpiPAR90Amount').textContent=fmtUGX(data.par90.amount)+' at risk';
+    document.getElementById('kpiPAR90Badge').innerHTML=parBadge(data.par90.rate,data.par90.status);
+  }
   document.getElementById('kpiAvgLoan').textContent=fmtUGX(data.avgLoanSize.amount);
 }catch(e){showToast('KPIs failed','error')}}
 
